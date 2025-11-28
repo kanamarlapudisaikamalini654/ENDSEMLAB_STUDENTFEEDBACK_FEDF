@@ -1,0 +1,61 @@
+body{
+    background-image: url("./IMAGES/breakfast.jpeg.jpg");
+    font-family: sans-serif;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+
+}
+h1{
+    font-size: 40px;
+    color: black;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-family:Impact,serif ;
+}
+h2{
+    font-size: 40px;
+    color: black;
+}
+h3{
+    font-size: 40px;
+    color: black;
+}
+.menu{
+    background-color: burlywood;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+}
+h1,h2,h3,p{
+    text-align: center;
+}
+img{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+.item p{
+    display: inline-block;
+    margin-left: auto;
+    margin-right: auto;
+}
+.tiffin{
+    text-align: left;
+    width: 75%
+    
+}
+.price{
+    text-align: right;
+    width:25%
+    
+}
+.shakes{
+    text-align: left;
+    width: 75%
+
+}
+hr{
+    background-color: brown;
+    border-color: brown;
+  height:2px;
+}

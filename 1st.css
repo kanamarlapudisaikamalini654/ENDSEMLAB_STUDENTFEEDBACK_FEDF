@@ -1,0 +1,14 @@
+
+.fruit{
+  
+    
+    border: 5px solid coral;
+     
+
+}
+.fruit>p>span{
+    color: aqua;
+    font-size: medium;
+    border: 1px dotted red;
+
+}

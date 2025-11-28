@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Feedback Form</title>
+</head>
+<body>
+
+    <h2>Student Feedback Form</h2>
+
+    <form>
+
+        <label>Student Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Course:</label><br>
+        <select name="course" required>
+            <option value="">-- Select Course --</option>
+            <option value="feds">C Programming</option>
+            <option value="DBMS">Python</option>
+            <option value="Machine Learning">Machine Learning</option>
+        </select><br><br>
+
+        <label>Rating (1 - 5):</label><br>
+        <input type="number" name="rating" min="1" max="5" required><br><br>
+
+        <label>Comments:</label><br>
+        <textarea name="comments" rows="3"></textarea><br><br>
+
+        <label>Upload File:</label><br>
+        <input type="file" name="file"><br><br>
+
+        <input type="submit" value="Submit Feedback">
+
+    </form>
+
+</body>
+</html>

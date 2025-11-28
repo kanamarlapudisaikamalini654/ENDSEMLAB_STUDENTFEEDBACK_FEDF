@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LMS Prototype</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f9; }
+  header { background: #0056b3; color: white; padding: 10px 0; text-align: center; }
+  section { background: white; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 0 10px #ccc; }
+  label { display: block; margin-top: 10px; }
+  input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; }
+  button { margin-top: 15px; padding: 10px 20px; background: #0056b3; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #004494; }
+  .output { margin-top: 15px; padding: 10px; background: #e7f1ff; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Learning Management System Prototype</h1>
+</header>
+
+<section id="adminSection">
+  <h2>Admin - Manage Users</h2>
+  <label for="adminUsername">Admin Username:</label>
+  <input type="text" id="adminUsername" placeholder="Enter Admin Username" />
+  
+  <label for="newUsername">New User Username:</label>
+  <input type="text" id="newUsername" placeholder="Enter New User's Username" />
+  
+  <label for="newUserRole">New User Role:</label>
+  <select id="newUserRole">
+    <option value="instructor">Instructor</option>
+    <option value="student">Student</option>
+  </select>
+  
+  <button onclick="addUser()">Add User</button>
+  <div id="adminOutput" class="output"></div>
+</section>
+
+<section id="instructorSection">
+  <h2>Instructor - Create Course</h2>
+  <label for="instructorUsername">Instructor Username:</label>
+  <input type="text" id="instructorUsername" placeholder="Enter Instructor Username" />
+  
+  <label for="courseId">Course ID:</label>
+  <input type="text" id="courseId" placeholder="Enter Course ID" />
+  
+  <label for="courseName">Course Name:</label>
+  <input type="text" id="courseName" placeholder="Enter Course Name" />
+  
+  <label for="courseContent">Course Content:</label>
+  <textarea id="courseContent" rows="4" placeholder="Enter Course Content"></textarea>
+  
+  <button onclick="createCourse()">Create Course</button>
+  <div id="instructorOutput" class="output"></div>
+</section>
+
+<section id="viewCoursesSection">
+  <h2>View All Courses</h2>
+  <button onclick="listCourses()">Show Courses</button>
+  <div id="coursesList" class="output"></div>
+</section>
+
+<script>
+  let users = { 
+    admin: {role: 'admin'}, 
+    instructor1: {role: 'instructor'} 
+  };
+  let courses = {};
+
+  function addUser() {
+    const adminUser = document.getElementById('adminUsername').value.trim();
+    const newUser = document.getElementById('newUsername').value.trim();
+    const newUserRole = document.getElementById('newUserRole').value;
+    const output = document.getElementById('adminOutput');
+
+    if (!users[adminUser] || users[adminUser].role !== 'admin') {
+      output.textContent = 'Only admin can add users.';
+      return;
+    }
+    if(users[newUser]) {
+      output.textContent = 'User already exists.';
+      return;
+    }
+    users[newUser] = {role: newUserRole};
+    output.textContent = `User '${newUser}' added as '${newUserRole}'.`;
+  }
+
+  function createCourse() {
+    const instructor = document.getElementById('instructorUsername').value.trim();
+    const courseId = document.getElementById('courseId').value.trim();
+    const courseName = document.getElementById('courseName').value.trim();
+    const courseContent = document.getElementById('courseContent').value.trim();
+    const output = document.getElementById('instructorOutput');
+
+    if (!users[instructor] || users[instructor].role !== 'instructor') {
+      output.textContent = 'Only instructors can create courses.';
+      return;
+    }
+    if(courses[courseId]) {
+      output.textContent = 'Course ID already exists.';
+      return;
+    }
+
+    courses[courseId] = {
+      name: courseName,
+      content: courseContent,
+      instructor: instructor,
+      students: []
+    };
+    output.textContent = `Course '${courseName}' created by '${instructor}'.`;
+  }
+
+  function listCourses() {
+    const listDiv = document.getElementById('coursesList');
+    if (Object.keys(courses).length === 0) {
+      listDiv.textContent = 'No courses available.';
+      return;
+    }
+    let html = '<ul>';
+    for (const id in courses) {
+      html += `<li><strong>${courses[id].name}</strong> (ID: ${id}) - Instructor: ${courses[id].instructor}</li>`;
+    }
+    html += '</ul>';
+    listDiv.innerHTML = html;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eeeeee;
+}
+
+header {
+    background: #fd6517;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+nav {
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-left {
+    background: #2681c2;
+    color: #fff;
+    font-size: 2em;
+    font-weight: bold;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    margin-left: 32px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding: 2px 15px 2px 15px;
+    box-sizing: border-box;
+    border: none;
+    box-shadow: none;
+    display: inline-block;
+}
+
+.nav-right ul {
+    list-style-type: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    align-items: center;
+}
+
+.nav-right ul li {
+    color: #fff;
+    font-size: 1.3em;
+    font-weight: bold;
+    margin: 0 38px 0 0;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+    background: #eeeeee;
+}
+
+.sidenav {
+    width: 240px;
+    background: #2681c2;
+    color: #fff;
+    height: 100vh;
+    font-size: 1.18em;
+    box-sizing: border-box;
+    padding-top: 0;
+    padding-left: 0;
+}
+
+.sidenav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidenav ul li {
+    padding: 16px 36px;
+    border-bottom: 1px solid #2170a5;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.sidenav ul li:hover {
+    background: #156cb0;
+}
+
+.main-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 150px);
+    gap: 22px 28px;
+    padding: 38px 42px;
+    box-sizing: border-box;
+}
+
+.card {
+    background: #dbe7e3;
+    border-radius: 9px;
+    padding: 22px 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 230px;
+}
+
+.card h2 {
+    margin: 0 0 8px 0;
+    font-size: 1.28em;
+    color: #232323;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.card p {
+    color: #444;
+    margin: 0;
+    font-size: 1em;
+}
+
+@media (max-width: 1100px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(6, 1fr);
+        gap: 18px;
+    }
+}
